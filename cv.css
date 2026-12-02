@@ -149,6 +149,24 @@ tbody tr:hover {
     font-weight: bold;
 }
 
+/* ===== المشاريع ===== */
+.projects {
+    padding-left: 20px;
+}
+
+.projects li {
+    margin-bottom: 10px;
+}
+
+.projects a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.projects a:hover {
+    text-decoration: underline;
+}
+
 /* ===== التواصل ===== */
 .contact {
     list-style: none;
