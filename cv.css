@@ -1,0 +1,196 @@
+/* ===== متغيرات الألوان ===== */
+:root {
+    --primary: #4caf50;
+    --primary-light: #e8f5e9;
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --text: #333333;
+    --muted: #777777;
+    --radius: 12px;
+}
+
+/* ===== تنسيقات عامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 16px;
+}
+
+/* ===== بطاقة السيرة الذاتية ===== */
+.cv {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* ===== الرأس: الصورة والاسم ===== */
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 40px;
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.photo {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.photo img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+}
+
+.photo figcaption {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.intro h1 {
+    font-size: 34px;
+}
+
+.job-title {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.about {
+    font-size: 15px;
+}
+
+/* ===== الأقسام ===== */
+.cv-section {
+    padding: 25px 40px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.cv-section:last-child {
+    border-bottom: none;
+}
+
+.cv-section h2 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--primary);
+    display: inline-block;
+}
+
+/* ===== المهارات ===== */
+.skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills li {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* ===== جدول التعليم ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+tbody tr:hover {
+    background-color: var(--primary-light);
+}
+
+/* ===== الخبرات ===== */
+.experience {
+    padding-left: 20px;
+}
+
+.experience li {
+    margin-bottom: 10px;
+}
+
+.date {
+    display: inline-block;
+    min-width: 130px;
+    color: var(--muted);
+    font-weight: bold;
+}
+
+/* ===== التواصل ===== */
+.contact {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact a {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact a:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+/* ===== الشاشات الصغيرة (الجوال) ===== */
+@media (max-width: 600px) {
+    .cv-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .cv-section {
+        padding: 20px;
+    }
+
+    .date {
+        display: block;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+        font-size: 14px;
+    }
+}
