@@ -1,0 +1,284 @@
+/* ===== متغيرات الألوان ===== */
+:root {
+    --yellow: #ffc107;
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --border: #2a2a40;
+    --text: #e0e0e0;
+    --muted: #888888;
+    --red: #f44336;
+}
+
+/* ===== تنسيقات عامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ===== رأس الصفحة ===== */
+.page-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-bottom: 3px solid var(--yellow);
+    padding: 25px 40px;
+}
+
+.page-header h1 {
+    color: var(--yellow);
+    font-size: 26px;
+}
+
+.page-header p {
+    color: #999999;
+    font-size: 14px;
+}
+
+/* ===== التطبيق ===== */
+.todo-app {
+    width: 100%;
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 16px;
+    flex: 1; /* حتى يبقى التذييل في الأسفل */
+}
+
+.app-title {
+    text-align: center;
+    color: var(--yellow);
+    font-size: 36px;
+}
+
+.app-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* ===== نموذج الإضافة ===== */
+.add-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.add-form input {
+    flex: 1;
+    background-color: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.add-form input:focus {
+    outline: none;
+    border-color: var(--yellow);
+}
+
+/* شكل الحقل عند محاولة إضافة مهمة فارغة */
+.add-form input.error {
+    border-color: var(--red);
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.add-btn {
+    background-color: var(--yellow);
+    color: #1a1a2e;
+    border: none;
+    border-radius: 12px;
+    padding: 0 30px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.add-btn:hover {
+    background-color: #ffca2c;
+}
+
+/* ===== شريط الأدوات ===== */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background-color: var(--bg-card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    color: var(--text);
+}
+
+/* الفلتر المختار */
+.filter-btn.active {
+    color: var(--yellow);
+    border-color: var(--yellow);
+    background-color: rgba(255, 193, 7, 0.1);
+}
+
+.clear-btn {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--red);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.clear-btn:hover {
+    background-color: rgba(244, 67, 54, 0.25);
+}
+
+/* ===== قائمة المهام ===== */
+.todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--yellow);
+    cursor: pointer;
+}
+
+.todo-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+/* المهمة المكتملة */
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.delete-btn:hover {
+    color: var(--red);
+    background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* كلاس لإخفاء العناصر */
+.hidden {
+    display: none;
+}
+
+/* ===== رسالة عدم وجود مهام ===== */
+.empty-state {
+    text-align: center;
+    color: #666666;
+    padding: 50px 0;
+}
+
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+/* ===== العداد ===== */
+.counter {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.counter span {
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+/* ===== التذييل ===== */
+.page-footer {
+    text-align: center;
+    color: #666666;
+    font-size: 13px;
+    padding: 20px;
+    background-color: #0a0a14;
+}
+
+/* ===== الشاشات الصغيرة ===== */
+@media (max-width: 500px) {
+    .page-header {
+        padding: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .add-btn {
+        padding: 0 18px;
+    }
+
+    .filter-btn,
+    .clear-btn {
+        padding: 8px 12px;
+    }
+}

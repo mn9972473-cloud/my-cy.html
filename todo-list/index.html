@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة المهام - مريم نبيل السحار</title>
+    <!-- ربط ملف التنسيقات -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="page-header">
+        <h1>المهمة 01 - تطبيق قائمة المهام</h1>
+        <p>الأسبوع 09 — التعامل مع شجرة المستند (DOM) والأحداث (Events)</p>
+    </header>
+
+    <main class="todo-app">
+        <h2 class="app-title">قائمة مهامي</h2>
+        <p class="app-subtitle">كن منظّمًا ومنتجًا</p>
+
+        <!-- نموذج إضافة مهمة -->
+        <form class="add-form" id="addForm">
+            <input type="text" id="todoInput" placeholder="ما المهمة التي تريد إنجازها؟">
+            <button type="submit" class="add-btn">إضافة</button>
+        </form>
+
+        <!-- أزرار الفلترة -->
+        <div class="toolbar">
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="active">النشطة</button>
+                <button class="filter-btn" data-filter="completed">المكتملة</button>
+            </div>
+            <button class="clear-btn" id="clearCompleted">حذف المكتملة</button>
+        </div>
+
+        <!-- قائمة المهام (تُضاف المهام هنا باستخدام JavaScript) -->
+        <ul class="todo-list" id="todoList"></ul>
+
+        <!-- رسالة تظهر عندما لا توجد مهام -->
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">☑</div>
+            <p id="emptyText">لا توجد مهام بعد. أضف مهمة من الأعلى!</p>
+        </div>
+
+        <p class="counter">المهام المتبقية: <span id="remaining">0</span></p>
+    </main>
+
+    <footer class="page-footer">
+        جامعة الأقصى — كلية الإدارة — تصميم وإدارة مواقع الإنترنت 1
+    </footer>
+
+    <!-- ربط ملف JavaScript في آخر الصفحة -->
+    <script src="script.js"></script>
+</body>
+</html>
