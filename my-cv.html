@@ -1,66 +1,245 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mariam Alshhar - CV</title>
-    <!-- ربط ملف التنسيقات -->
-    <link rel="stylesheet" href="cv.css">
+    <title>السيرة الذاتية - مريم نبيل السحار</title>
+    <!-- خط Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== TODO 1: تنسيق الصفحة والخط ===== */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0f1a; /* خلفية داكنة */
+            color: #e0e0e0;            /* نص فاتح */
+            line-height: 1.7;
+            padding: 40px 16px;
+        }
+
+        /* ===== TODO 6: ظل الحاوية ===== */
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #16162a;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* ===== TODO 2: رأس بخلفية متدرّجة ===== */
+        .cv-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            text-align: center;
+            padding: 50px 30px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .cv-header h1 {
+            color: #ffffff;
+            font-size: 36px;
+            margin-top: 15px;
+        }
+
+        .job-title {
+            color: #4caf50;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .contact-line {
+            color: #aaaaaa;
+            font-size: 15px;
+        }
+
+        /* ===== TODO 7: صورة دائرية ===== */
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #4caf50;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* ===== الأقسام ===== */
+        .cv-section {
+            padding: 25px 40px;
+            border-bottom: 1px solid #2a2a40;
+        }
+
+        .cv-section:last-child {
+            border-bottom: none;
+        }
+
+        .cv-section h2 {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding-right: 12px;
+            border-right: 4px solid #4caf50;
+        }
+
+        /* ===== TODO 3: المهارات على شكل وسوم ===== */
+        .skills {
+            list-style: none;
+        }
+
+        .skills li {
+            display: inline-block;
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        /* ===== TODO 4: جدول منسّق ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #2a2a40;
+            padding: 12px;
+            text-align: right;
+        }
+
+        th {
+            background-color: #4caf50;
+            color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #1f1f38; /* ألوان متناوبة للصفوف */
+        }
+
+        /* ===== TODO 5: تنسيق الروابط ===== */
+        a {
+            color: #4caf50;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #81c784;
+            text-decoration: underline;
+        }
+
+        /* ===== الخبرات والمشاريع ===== */
+        .list {
+            padding-right: 20px;
+        }
+
+        .list li {
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #888888;
+            font-size: 14px;
+        }
+
+        /* ===== الشاشات الصغيرة ===== */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .cv-section {
+                padding: 20px;
+            }
+
+            .cv-header h1 {
+                font-size: 28px;
+            }
+
+            th,
+            td {
+                padding: 8px 5px;
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="cv">
+    <div class="cv-container">
 
-        <!-- رأس السيرة: الصورة والاسم والنبذة -->
+        <!-- رأس السيرة -->
         <header class="cv-header">
-            <figure class="photo">
-                <img src="my-photo.jpg" alt="Mariam Alshhar">
-                <figcaption>Gaza, Palestine</figcaption>
-            </figure>
-            <div class="intro">
-                <h1>Mariam Alshhar</h1>
-                <h2 class="job-title">Graphic Designer &amp; Content Creator</h2>
-                <p class="about" lang="ar" dir="rtl">
-                    انا مريم السحار، مصممة جرافيك وصانعة محتوى من غزة - فلسطين.
-                    اعمل في مسار التميز واهتم بتحويل الافكار الى هويات بصرية ومحتوى ابداعي.
-                    حاليا اتعلم تصميم وادارة مواقع الانترنت.
-                </p>
-            </div>
+            <img src="my-photo.jpg" alt="مريم نبيل السحار" class="profile-photo">
+            <h1>مريم نبيل السحار</h1>
+            <p class="job-title">مصممة جرافيك وصانعة محتوى | طالبة في جامعة الأقصى</p>
+            <p class="contact-line">
+                البريد الإلكتروني: <a href="mailto:maraimnabil26@gmail.com">maraimnabil26@gmail.com</a>
+                | الهاتف: <a href="tel:+970595936097" dir="ltr">+970 595 936 097</a>
+                | <a href="https://github.com/mn9972473-cloud" target="_blank">GitHub</a>
+            </p>
         </header>
+
+        <!-- نبذة عني -->
+        <section class="cv-section">
+            <h2>نبذة عني</h2>
+            <p>
+                أنا مريم السحار، مصممة جرافيك وصانعة محتوى من غزة - فلسطين.
+                أعمل في مسار التميز وأهتم بتحويل الأفكار إلى هويات بصرية ومحتوى إبداعي.
+                أدرس حاليًا تصميم وإدارة مواقع الإنترنت في جامعة الأقصى، وأتعلم بناء مواقع حديثة
+                باستخدام HTML و CSS و JavaScript.
+            </p>
+        </section>
 
         <!-- المهارات -->
         <section class="cv-section">
-            <h2>Skills</h2>
+            <h2>المهارات</h2>
             <ul class="skills">
-                <li>HTML and CSS</li>
-                <li>Graphic Design</li>
-                <li>Content Creation and Copywriting</li>
-                <li>Digital Marketing</li>
-                <li>Git and GitHub</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Bootstrap</li>
+                <li>Git &amp; GitHub</li>
+                <li>التصميم المتجاوب</li>
+                <li>تصميم الجرافيك</li>
+                <li>صناعة المحتوى وكتابة الإعلانات</li>
+                <li>التسويق الرقمي</li>
             </ul>
         </section>
 
-        <!-- التعليم -->
+        <!-- المؤهلات الدراسية -->
         <section class="cv-section">
-            <h2>Education</h2>
+            <h2>المؤهلات الدراسية</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>Year</th>
-                        <th>University</th>
-                        <th>Degree</th>
+                        <th>الدرجة العلمية</th>
+                        <th>المؤسسة</th>
+                        <th>السنة</th>
+                        <th>الحالة</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>2023 - Present</td>
-                        <td>Al-Aqsa University</td>
-                        <td>Website Design and Management</td>
+                        <td>تصميم وإدارة مواقع الإنترنت</td>
+                        <td>جامعة الأقصى</td>
+                        <td>2023 - حتى الآن</td>
+                        <td>قيد الدراسة</td>
                     </tr>
                     <tr>
+                        <td>دبلوم في التصميم وصناعة المحتوى</td>
+                        <td>مسار التميز</td>
                         <td>2022</td>
-                        <td>Masar Tamayoz</td>
-                        <td>Diploma in Design and Content</td>
+                        <td>مكتملة</td>
                     </tr>
                 </tbody>
             </table>
@@ -68,62 +247,37 @@
 
         <!-- الخبرات -->
         <section class="cv-section">
-            <h2>Experience</h2>
-            <ol class="experience">
-                <li><span class="date">2024 - Present</span> Graphic Designer at Masar Tamayoz - Gaza, Palestine</li>
-                <li><span class="date">2023 - 2024</span> Social Media Management</li>
-                <li><span class="date">2022 - 2023</span> Logo and Visual Identity Design</li>
-            </ol>
+            <h2>الخبرات</h2>
+            <ul class="list">
+                <li><strong>مصممة جرافيك - مسار التميز، غزة</strong> <span class="date">(2024 - حتى الآن)</span></li>
+                <li><strong>إدارة حسابات التواصل الاجتماعي</strong> <span class="date">(2023 - 2024)</span></li>
+                <li><strong>تصميم الشعارات والهويات البصرية</strong> <span class="date">(2022 - 2023)</span></li>
+            </ul>
         </section>
 
         <!-- المشاريع -->
         <section class="cv-section">
-            <h2>Projects</h2>
-            <ul class="projects">
-                <li>
-                    <a href="calculator/index.html" target="_blank"><strong>Interactive Calculator</strong></a>
-                    - A simple calculator built with HTML, CSS and JavaScript, with keyboard shortcuts.
-                </li>
-                <li>
-                    <a href="todo-list/index.html" target="_blank"><strong>To-Do List App</strong></a>
-                    - Add, complete, filter and delete tasks using JavaScript DOM and events.
-                </li>
-                <li>
-                    <a href="color-picker/index.html" target="_blank"><strong>Interactive Color Picker</strong></a>
-                    - Pick colors with RGB sliders, HEX input, copy button and ready color presets.
-                </li>
-                <li>
-                    <a href="restaurant-bootstrap/index.html" target="_blank"><strong>La Cuisine Restaurant Website</strong></a>
-                    - A responsive restaurant website built with Bootstrap 5, with a navbar, image slider and menu cards.
-                </li>
-                <li>
-                    <a href="landing-page/index.html" target="_blank"><strong>TechLaunch Landing Page</strong></a>
-                    - A landing page designed with CSS Flexbox and CSS Grid.
-                </li>
-                <li>
-                    <a href="portfolio/index.html" target="_blank"><strong>Animated Portfolio</strong></a>
-                    - A personal portfolio website with CSS variables and CSS animations.
-                </li>
-                <li>
-                    <a href="blog-page.html" target="_blank"><strong>Tech Blog Page</strong></a>
-                    - A blog article page built with semantic HTML5 elements.
-                </li>
-                <li>
-                    <a href="registration-form.html" target="_blank"><strong>Registration Form</strong></a>
-                    - A user registration form using different HTML input types.
-                </li>
+            <h2>المشاريع</h2>
+            <ul class="list">
+                <li><a href="calculator/index.html" target="_blank"><strong>آلة حاسبة تفاعلية</strong></a> - آلة حاسبة باستخدام JavaScript مع اختصارات لوحة المفاتيح</li>
+                <li><a href="todo-list/index.html" target="_blank"><strong>تطبيق قائمة المهام</strong></a> - إضافة المهام وإكمالها وفلترتها وحذفها باستخدام DOM والأحداث</li>
+                <li><a href="color-picker/index.html" target="_blank"><strong>أداة اختيار الألوان</strong></a> - اختيار الألوان بمنزلقات RGB وكود HEX وألوان جاهزة</li>
+                <li><a href="restaurant-bootstrap/index.html" target="_blank"><strong>موقع مطعم لا كوزين</strong></a> - موقع متجاوب باستخدام Bootstrap 5</li>
+                <li><a href="landing-page/index.html" target="_blank"><strong>صفحة هبوط TechLaunch</strong></a> - تخطيط باستخدام Flexbox و CSS Grid</li>
+                <li><a href="portfolio/index.html" target="_blank"><strong>معرض أعمال متحرك (Portfolio)</strong></a> - حركات CSS ومتغيرات CSS</li>
+                <li><a href="blog-page.html" target="_blank"><strong>صفحة مدونة</strong></a> - مقال مبني بعناصر HTML5 الدلالية</li>
+                <li><a href="registration-form.html" target="_blank"><strong>نموذج تسجيل</strong></a> - نموذج بأنواع مختلفة من حقول الإدخال</li>
             </ul>
         </section>
 
-        <!-- التواصل -->
+        <!-- تواصل معي -->
         <section class="cv-section">
-            <h2>Contact</h2>
-            <ul class="contact">
-                <li><a href="mailto:maraimnabil26@gmail.com">Email Me</a></li>
-                <li><a href="tel:+970595936097">Call Me</a></li>
-                <li><a href="https://github.com/mn9972473-cloud/my-cy.html" target="_blank">My GitHub - mn9972473-cloud</a></li>
-                <li><a href="https://www.linkedin.com/in/maraim-al-sahhar-b54212428/" target="_blank">LinkedIn</a></li>
-            </ul>
+            <h2>تواصل معي</h2>
+            <p>
+                <a href="mailto:maraimnabil26@gmail.com">راسلني عبر البريد</a>
+                | <a href="https://github.com/mn9972473-cloud" target="_blank">GitHub</a>
+                | <a href="https://www.linkedin.com/in/maraim-al-sahhar-b54212428/" target="_blank">LinkedIn</a>
+            </p>
         </section>
 
     </div>
