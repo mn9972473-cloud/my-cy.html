@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | عِطر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر: الشعار + قائمة التنقل (Flexbox) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">عِطر</a>
+
+            <!-- زر القائمة يظهر فقط على الموبايل -->
+            <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="collection.html">المجموعة</a></li>
+                    <li><a href="product.html">عطر الشهر</a></li>
+                    <li><a href="contact.html" class="active">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>تواصل معنا</h1>
+                <p>يسعدنا مساعدتك في اختيار عطرك</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container contact-grid">
+                <!-- معلومات التواصل -->
+                <aside class="contact-info">
+                    <h2>معلوماتنا</h2>
+                    <p>📍 غزة، شارع عمر المختار</p>
+                    <p>📞 0599-000-000</p>
+                    <p>✉️ info@etr-store.com</p>
+                    <p>🕘 يومياً من 10 صباحاً حتى 10 مساءً</p>
+                </aside>
+
+                <!-- النموذج: فيه required و type="email" -->
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" name="name" required>
+                        <p class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required>
+                        <p class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">الموضوع</label>
+                        <select id="subject" name="subject">
+                            <option value="question">استفسار عن عطر</option>
+                            <option value="order">طلب أو توصيل</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">رسالتك</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        <p class="error-message"></p>
+                    </div>
+
+                    <button type="submit" class="btn">إرسال</button>
+                    <p class="form-success" id="form-success"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="logo">عِطر</p>
+            <p>عطور فاخرة تحكي قصتك &copy; 2026</p>
+            <p>مشروع نهائي - تطوير الويب 1</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

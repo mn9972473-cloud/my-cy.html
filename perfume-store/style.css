@@ -1,0 +1,701 @@
+/* =========================================================
+   متجر عِطر - ملف التنسيق الرئيسي
+   الترتيب: المتغيرات ← العام ← الهيدر ← الأقسام ← الصفحات ← التجاوب
+   ========================================================= */
+
+/* ---------- 1) متغيرات CSS (الألوان والقيم المتكررة) ---------- */
+:root {
+    --color-bg: #faf7f2;          /* خلفية كريمية فاتحة */
+    --color-dark: #1c1a17;        /* أسود دافئ للهيدر والفوتر */
+    --color-gold: #c8a45c;        /* الذهبي - لون الفخامة */
+    --color-gold-dark: #a8853f;
+    --color-text: #3a352e;
+    --color-muted: #8a8174;
+    --color-white: #ffffff;
+    --color-error: #b3261e;
+    --color-success: #2e7d32;
+
+    --font-title: "Amiri", serif;
+    --font-body: "Tajawal", Tahoma, sans-serif;
+
+    --radius: 12px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --transition: 0.3s ease;
+}
+
+/* ---------- 2) تنسيقات عامة ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+}
+
+/* حاوية تحدد أقصى عرض للمحتوى وتوسّطه */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--color-muted);
+    margin-bottom: 40px;
+}
+
+/* زر ذهبي عام يُستخدم في كل الصفحات */
+.btn {
+    display: inline-block;
+    background-color: var(--color-gold);
+    color: var(--color-white);
+    padding: 12px 32px;
+    border: 2px solid var(--color-gold);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--color-gold);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-gold);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+/* ---------- 3) الهيدر (Flexbox) ---------- */
+.site-header {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    position: sticky;   /* يبقى ظاهراً أعلى الصفحة عند التمرير */
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;                    /* Flexbox */
+    justify-content: space-between;   /* الشعار يمين والقائمة يسار */
+    align-items: center;
+    padding: 18px 0;
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--color-gold);
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-list a {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color var(--transition);
+}
+
+/* خط ذهبي يظهر تحت الرابط عند المرور عليه */
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-gold);
+    transition: width var(--transition);
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    color: var(--color-gold);
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    width: 100%;
+}
+
+/* زر القائمة للموبايل - مخفي على الشاشات الكبيرة */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ---------- 4) زجاجة العطر (مرسومة بـ CSS بدل الصور) ---------- */
+.bottle {
+    --bottle-color: var(--color-gold);   /* اللون الافتراضي، يتغيّر حسب الكلاس */
+    position: relative;
+    width: 90px;
+    height: 120px;
+    margin: 50px auto 0;
+    border-radius: 16px 16px 26px 26px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 45%),
+                var(--bottle-color);
+    box-shadow: inset 0 -12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* الغطاء فوق الزجاجة */
+.bottle::before {
+    content: "";
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 38px;
+    border-radius: 6px 6px 2px 2px;
+    background-color: var(--color-dark);
+}
+
+/* الملصق في منتصف الزجاجة */
+.bottle::after {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+}
+
+/* ألوان الزجاجات المختلفة */
+.bottle-gold   { --bottle-color: #d4af6a; }
+.bottle-rose   { --bottle-color: #e3a5b4; }
+.bottle-oud    { --bottle-color: #7a4b2a; }
+.bottle-blue   { --bottle-color: #7fb3d5; }
+.bottle-green  { --bottle-color: #9cc5a1; }
+.bottle-purple { --bottle-color: #8e6fa8; }
+
+.bottle-large {
+    width: 150px;
+    height: 200px;
+    margin-top: 70px;
+}
+
+.bottle-large::before {
+    top: -60px;
+    width: 60px;
+    height: 60px;
+}
+
+.bottle-large::after {
+    width: 80px;
+    height: 44px;
+}
+
+/* ---------- 5) الصفحة الرئيسية: Hero ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--color-dark), #3b3026);
+    color: var(--color-white);
+    padding: 80px 0;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;   /* عمود للنص وعمود للزجاجة */
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text {
+    animation: fadeUp 1s ease both;   /* يظهر النص من الأسفل */
+}
+
+.hero-label {
+    color: var(--color-gold);
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.4;
+    margin: 10px 0 20px;
+}
+
+.hero p {
+    color: #d8d0c4;
+    margin-bottom: 30px;
+    max-width: 480px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-visual .bottle {
+    animation: float 4s ease-in-out infinite;   /* الزجاجة تطفو للأعلى والأسفل */
+}
+
+/* مميزات المتجر */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition);
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+}
+
+.feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.center {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ---------- 6) بطاقات المنتجات (CSS Grid) ---------- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 أعمدة متساوية */
+    gap: 30px;
+}
+
+.product-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+    animation: fadeUp 0.6s ease both;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    background-color: #f1ebe1;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image .bottle {
+    margin-top: 30px;
+    transition: transform var(--transition);
+}
+
+.product-card:hover .product-image .bottle {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-category {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.product-info h3 {
+    font-size: 1.5rem;
+    margin: 4px 0;
+}
+
+.price {
+    color: var(--color-gold-dark);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+/* إخفاء البطاقة عند الفلترة (يضيفه JavaScript) */
+.product-card.hidden {
+    display: none;
+}
+
+/* أزرار الفلترة */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background-color: transparent;
+    border: 1px solid var(--color-gold);
+    color: var(--color-text);
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+}
+
+/* عنوان الصفحات الداخلية */
+.page-banner {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: 60px 0;
+}
+
+.page-banner h1 {
+    font-size: 2.6rem;
+    color: var(--color-gold);
+    animation: fadeUp 0.8s ease both;
+}
+
+/* ---------- 7) صفحة تفاصيل المنتج ---------- */
+.product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.detail-image {
+    background-color: #f1ebe1;
+    border-radius: var(--radius);
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-image .bottle {
+    animation: float 4s ease-in-out infinite;
+}
+
+.detail-info h1 {
+    font-size: 2.6rem;
+}
+
+.detail-info .price {
+    font-size: 1.6rem;
+}
+
+.detail-description {
+    margin-bottom: 24px;
+}
+
+.option-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.sizes {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.size-btn {
+    background-color: var(--color-white);
+    border: 1px solid #d8cfc0;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.size-btn:hover,
+.size-btn.active {
+    border-color: var(--color-gold);
+    background-color: #f7efe0;
+}
+
+.quantity {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d8cfc0;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.quantity button {
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.quantity span {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-message {
+    margin-top: 14px;
+    color: var(--color-success);
+    min-height: 1.8em;
+}
+
+/* مكونات العطر: 3 أعمدة */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.note {
+    background-color: var(--color-white);
+    border-top: 4px solid var(--color-gold);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.note h3 {
+    color: var(--color-gold-dark);
+    margin-bottom: 6px;
+}
+
+/* ---------- 8) صفحة التواصل والنموذج ---------- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.contact-info {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--radius);
+}
+
+.contact-info h2 {
+    color: var(--color-gold);
+    margin-bottom: 16px;
+}
+
+.contact-info p {
+    margin-bottom: 12px;
+}
+
+.contact-form {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8cfc0;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(200, 164, 92, 0.25);
+}
+
+/* حقل فيه خطأ (يضيفه JavaScript) */
+.form-group.invalid input,
+.form-group.invalid textarea {
+    border-color: var(--color-error);
+}
+
+.error-message {
+    color: var(--color-error);
+    font-size: 0.9rem;
+}
+
+.form-success {
+    color: var(--color-success);
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+/* ---------- 9) الفوتر ---------- */
+.site-footer {
+    background-color: var(--color-dark);
+    color: #b9b0a3;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.site-footer .logo {
+    font-size: 1.4rem;
+}
+
+/* ---------- 10) الأنيميشن (Keyframes) ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-15px); }
+}
+
+/* ---------- 11) التصميم المتجاوب (768px وأقل) ---------- */
+@media (max-width: 768px) {
+    /* إظهار زر القائمة وإخفاء الروابط */
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background-color: var(--color-dark);
+        max-height: 0;            /* مخفية */
+        overflow: hidden;
+        transition: max-height var(--transition);
+    }
+
+    /* الكلاس open يضيفه JavaScript عند الضغط على الزر */
+    .main-nav.open {
+        max-height: 300px;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 5%;
+    }
+
+    .nav-list li {
+        padding: 10px 0;
+        border-bottom: 1px solid #333;
+    }
+
+    /* كل الشبكات تصبح عموداً واحداً */
+    .hero-inner,
+    .features-grid,
+    .products-grid,
+    .product-detail,
+    .notes-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .detail-image {
+        height: 320px;
+    }
+}
+
+/* الشاشات المتوسطة (تابلت): عمودان للمنتجات */
+@media (min-width: 769px) and (max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

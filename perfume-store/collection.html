@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المجموعة | عِطر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر: الشعار + قائمة التنقل (Flexbox) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">عِطر</a>
+
+            <!-- زر القائمة يظهر فقط على الموبايل -->
+            <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="collection.html" class="active">المجموعة</a></li>
+                    <li><a href="product.html">عطر الشهر</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <div class="container">
+                <h1>مجموعتنا</h1>
+                <p>اختر العطر الذي يعبّر عنك</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- أزرار الفلترة: data-filter يقرؤه JavaScript -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="oriental">شرقي</button>
+                    <button class="filter-btn" data-filter="floral">زهري</button>
+                    <button class="filter-btn" data-filter="fresh">منعش</button>
+                </div>
+
+                <!-- شبكة المنتجات (CSS Grid) -->
+                <div class="products-grid">
+                <article class="product-card" data-category="oriental">
+                    <div class="product-image">
+                        <div class="bottle bottle-gold"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">شرقي</p>
+                        <h3>ليالي الذهب</h3>
+                        <p class="price">120 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="floral">
+                    <div class="product-image">
+                        <div class="bottle bottle-rose"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">زهري</p>
+                        <h3>وردة الصباح</h3>
+                        <p class="price">95 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="oriental">
+                    <div class="product-image">
+                        <div class="bottle bottle-oud"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">شرقي</p>
+                        <h3>عود ملكي</h3>
+                        <p class="price">180 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="fresh">
+                    <div class="product-image">
+                        <div class="bottle bottle-blue"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">منعش</p>
+                        <h3>نسيم البحر</h3>
+                        <p class="price">85 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="floral">
+                    <div class="product-image">
+                        <div class="bottle bottle-purple"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">زهري</p>
+                        <h3>مسك الليل</h3>
+                        <p class="price">110 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                <article class="product-card" data-category="fresh">
+                    <div class="product-image">
+                        <div class="bottle bottle-green"></div>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">منعش</p>
+                        <h3>غابة الليمون</h3>
+                        <p class="price">75 $</p>
+                        <a href="product.html" class="btn btn-outline">التفاصيل</a>
+                    </div>
+                </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="logo">عِطر</p>
+            <p>عطور فاخرة تحكي قصتك &copy; 2026</p>
+            <p>مشروع نهائي - تطوير الويب 1</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
